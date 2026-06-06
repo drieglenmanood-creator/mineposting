@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CraftNode</title>
+    <style>
+        :root {
+            --bg-main: #0f0f1a;
+            --bg-side: #07070d;
+            --card-bg: #141424;
+            --accent: #00ff88;
+            --accent-hover: #00e577;
+            --danger: #ff4757;
+            --text-main: #ffffff;
+            --text-muted: #7e7e9a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: var(--bg-main); color: var(--text-main); display: flex; min-height: 100vh; }
+
+        /* Sidebar Layout */
+        .sidebar {
+            width: 260px; background: var(--bg-side);
+            padding: 30px 20px; display: flex; flex-direction: column;
+            border-right: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .brand { font-size: 1.5rem; font-weight: bold; margin-bottom: 40px; color: var(--accent); }
+
+        .menu-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .menu-item a {
+            display: block; padding: 12px 15px; color: var(--text-muted);
+            text-decoration: none; border-radius: 8px; font-weight: 500; transition: all 0.2s;
+        }
+        .menu-item.active a, .menu-item a:hover {
+            background: rgba(0, 255, 136, 0.1); color: var(--accent);
+        }
+
+        /* Main Workspace */
+        .main-content { flex: 1; padding: 40px; }
+
+        .top-bar {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;
+        }
+
+        /* Server Card */
+        .server-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 25px; }
+
+        .server-card {
+            background: var(--card-bg); border-radius: 14px; padding: 25px;
+            border: 1px solid rgba(255,255,255,0.05); position: relative;
+        }
+
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .server-title h3 { font-size: 1.3rem; margin-bottom: 4px; }
+        .ip-addr { font-size: 0.85rem; color: var(--text-muted); font-family: monospace; }
+
+        .status-badge {
+            padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; letter-spacing: 0.5px;
+        }
+        .status-badge.online { background: rgba(0, 255, 136, 0.15); color: var(--accent); }
+        .status-badge.offline { background: rgba(255, 71, 87, 0.15); color: var(--danger); }
+
+        /* Metric Progress Bars */
+        .metric { margin-bottom: 20px; }
+        .metric-label { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 6px; color: var(--text-muted); }
+        .metric-label span:last-child { color: var(--text-main); }
+
+        .progress-bar {
+            width: 100%; height: 8px; background: #202036; border-radius: 4px; overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%; width: 0%; background: var(--accent); border-radius: 4px; transition: width 0.5s ease;
+        }
+
+        /* Action Buttons */
+        .actions-group { display: flex; gap: 10px; margin-top: 25px; }
+        .action-btn {
+            flex: 1; padding: 10px; border: none; font-weight: bold; border-radius: 6px; cursor: pointer; transition: background 0.2s;
+        }
+        .btn-start { background: var(--accent); color: #000; }
+        .btn-start:hover { background: var(--accent-hover); }
+        .btn-stop { background: #252538; color: var(--danger); }
+        .btn-stop:hover { background: #2f2f47; }
+        .btn-restart { background: #252538; color: var(--text-main); }
+        .btn-restart:hover { background: #2f2f47; }
+
+        .power-switch-container { display: flex; align-items: center; gap: 10px; margin-top: 15px; font-size: 0.9rem; }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.05); }
+            .main-content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">⚡ CraftNode</div>
+        <ul class="menu-list">
+            <li class="menu-item active"><a href="#">My Servers</a></li>
+            <li class="menu-item"><a href="#">Billing</a></li>
+            <li class="menu-item"><a href="#">Settings</a></li>
+            <li class="menu-item"><a href="#">Support</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="top-bar">
+            <h2>Server Management</h2>
+            <div>Welcome back, User!</div>
+        </div>
+
+        <div class="server-grid">
+            <div class="server-card">
+                <div class="card-header">
+                    <div class="server-title">
+                        <h3 id="srv-name">Survival World</h3>
+                        <span class="ip-addr" id="srv-ip">play.craftnode.me:25565</span>
+                    </div>
+                    <span class="status-badge online" id="status-badge">ONLINE</span>
+                </div>
+
+                <div class="metric">
+                    <div class="metric-label">
+                        <span>Memory Usage</span>
+                        <span id="ram-text">1.4GB / 4.0GB</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="ram-progress" style="width: 35%;"></div>
+                    </div>
+                </div>
+
+                <div class="metric">
+                    <div class="metric-label">
+                        <span>Active Players</span>
+                        <span id="player-text">12 / 50</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="player-progress" style="width: 24%; background-color: #3498db;"></div>
+                    </div>
+                </div>
+
+                <div class="power-switch-container">
+                    <span>Power Node Link Toggle Switch:</span>
+                    <span id="toggle-lbl" style="font-weight: bold; color: var(--accent);">CONNECTED</span>
+                </div>
+
+                <div class="actions-group">
+                    <button class="action-btn btn-start" id="btn-start">START</button>
+                    <button class="action-btn btn-stop" id="btn-stop">STOP</button>
+                    <button class="action-btn btn-restart" id="btn-restart">RESTART</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const startBtn = document.getElementById('btn-start');
+        const stopBtn = document.getElementById('btn-stop');
+        const restartBtn = document.getElementById('btn-restart');
+
+        const badge = document.getElementById('status-badge');
+        const ramFill = document.getElementById('ram-progress');
+        const ramTxt = document.getElementById('ram-text');
+        const playerTxt = document.getElementById('player-text');
+        const playerFill = document.getElementById('player-progress');
+
+        function setOnlineState() {
+            badge.innerText = "ONLINE";
+            badge.className = "status-badge online";
+            ramFill.style.width = "42%";
+            ramTxt.innerText = "1.68GB / 4.0GB";
+            playerTxt.innerText = "14 / 50";
+            playerFill.style.width = "28%";
+        }
+
+        function setOfflineState() {
+            badge.innerText = "OFFLINE";
+            badge.className = "status-badge offline";
+            ramFill.style.width = "0%";
+            ramTxt.innerText = "0GB / 4.0GB";
+            playerTxt.innerText = "0 / 0";
+            playerFill.style.width = "0%";
+        }
+
+        stopBtn.addEventListener('click', () => {
+            badge.innerText = "STOPPING...";
+            setTimeout(setOfflineState, 1500);
+        });
+
+        startBtn.addEventListener('click', () => {
+            badge.innerText = "STARTING...";
+            setTimeout(setOnlineState, 2000);
+        });
+
+        restartBtn.addEventListener('click', () => {
+            badge.innerText = "RESTARTING...";
+            setTimeout(setOnlineState, 2500);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - CraftNode</title>
+    <style>
+        :root {
+            --bg-color: #1a1a2e;
+            --card-bg: #161626;
+            --accent: #4CAF50;
+            --accent-hover: #45a049;
+            --text-main: #ffffff;
+            --text-muted: #a0a0b8;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 100px 10% 50px 10%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 { font-size: 2.8rem; margin-bottom: 10px; }
+
+        /* Toggle Switch */
+        .toggle-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #2a2a40; transition: .4s; border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute; content: ""; height: 26px; width: 26px; left: 4px; bottom: 4px;
+            background-color: white; transition: .4s; border-radius: 50%;
+        }
+
+        input:checked + .slider { background-color: var(--accent); }
+        input:checked + .slider:before { transform: translateX(26px); }
+
+        .save-badge {
+            background: rgba(76, 172, 80, 0.2);
+            color: var(--accent);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        /* Cards Grid */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 2px solid rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: border-color 0.3s;
+        }
+
+        .card.popular {
+            border-color: var(--accent);
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: -15px; left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem; font-weight: bold;
+        }
+
+        .plan-name { font-size: 1.5rem; margin-bottom: 15px; }
+        .price { font-size: 2.5rem; font-weight: bold; color: var(--text-main); margin-bottom: 25px; }
+        .price span { font-size: 1rem; color: var(--text-muted); }
+
+        .features-list {
+            list-style: none; text-align: left; margin-bottom: 35px;
+        }
+
+        .features-list li {
+            padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+        }
+
+        .features-list strong { color: var(--text-main); }
+
+        .order-btn {
+            background: transparent; border: 2px solid var(--accent);
+            color: var(--text-main); padding: 12px; width: 100%;
+            border-radius: 8px; font-weight: bold; cursor: pointer; transition: all 0.3s;
+        }
+
+        .card.popular .order-btn, .order-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        @media (max-width: 768px) { body { padding: 60px 5%; } }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Choose Your Plan</h1>
+        <p>Scale your hardware as your community expands.</p>
+    </div>
+
+    <div class="toggle-container">
+        <span>Monthly</span>
+        <label class="switch">
+            <input type="checkbox" id="billingToggle">
+            <span class="slider"></span>
+        </label>
+        <span>Annually <span class="save-badge">Save 20%</span></span>
+    </div>
+
+    <div class="pricing-grid">
+        <div class="card">
+            <div>
+                <div class="plan-name">Free Plan</div>
+                <div class="price">$0<span>/mo</span></div>
+                <ul class="features-list">
+                    <li><strong>1 GB</strong> DDR4 RAM</li>
+                    <li><strong>10 GB</strong> NVMe SSD Storage</li>
+                    <li><strong>5</strong> Player Slots</li>
+                    <li>Community Support</li>
+                </ul>
+            </div>
+            <button class="order-btn" onclick="location.href='login.html'">Order Now</button>
+        </div>
+
+        <div class="card popular">
+            <div class="popular-tag">MOST POPULAR</div>
+            <div>
+                <div class="plan-name">Basic Plan</div>
+                <div class="price" id="basic-price">$2<span>/mo</span></div>
+                <ul class="features-list">
+                    <li><strong>2 GB</strong> DDR4 RAM</li>
+                    <li><strong>25 GB</strong> NVMe SSD Storage</li>
+                    <li><strong>20</strong> Player Slots</li>
+                    <li>24/7 Ticket Support</li>
+                </ul>
+            </div>
+            <button class="order-btn" onclick="location.href='login.html'">Order Now</button>
+        </div>
+
+        <div class="card">
+            <div>
+                <div class="plan-name">Pro Plan</div>
+                <div class="price" id="pro-price">$5<span>/mo</span></div>
+                <ul class="features-list">
+                    <li><strong>4 GB</strong> DDR4 RAM</li>
+                    <li><strong>50 GB</strong> NVMe SSD Storage</li>
+                    <li><strong>Unlimited</strong> Player Slots</li>
+                    <li>Priority Support</li>
+                </ul>
+            </div>
+            <button class="order-btn" onclick="location.href='login.html'">Order Now</button>
+        </div>
+    </div>
+
+    <script>
+        const toggle = document.getElementById('billingToggle');
+        const basicPrice = document.getElementById('basic-price');
+        const proPrice = document.getElementById('pro-price');
+
+        toggle.addEventListener('change', () => {
+            if (toggle.checked) {
+                basicPrice.innerHTML = "$1.60<span>/mo</span>";
+                proPrice.innerHTML = "$4.00<span>/mo</span>";
+            } else {
+                basicPrice.innerHTML = "$2<span>/mo</span>";
+                proPrice.innerHTML = "$5<span>/mo</span>";
+            }
+        });
+    </script>
+</body>
+</html>
